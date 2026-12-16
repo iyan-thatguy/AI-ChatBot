@@ -157,3 +157,8 @@ The Groq API key is configured as an environment variable in the deployment envi
 **Md Iyan**
 
 [GitHub Profile](https://github.com/iyan-thatguy)
+## Application Preview
+
+![AI Chatbot Demo](screenshots/chatbot-demo.png)
+
+**Live Demo:** https://ai-chatbot-i0wd.onrender.com/chat-ui
