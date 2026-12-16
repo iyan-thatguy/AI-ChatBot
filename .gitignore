@@ -1,0 +1,20 @@
+
+# Environment variables and secret keys
+.env
+key.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local database
+chatbot.db
+
+.pytest_cache/
+.env.*
+test_groq.py
+.vscode/
