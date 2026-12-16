@@ -1,48 +1,89 @@
 # AI Chatbot
 
-A browser-based AI chatbot built using Python and FastAPI, integrated with the Groq API for AI-generated responses. It uses SQLite to maintain conversation history and provides a simple web interface for interacting with the chatbot.
+A browser-based AI chatbot built using **Python, FastAPI, and the Groq API**. The application generates AI-powered responses, manages multiple conversations, and stores chat history using SQLite.
+
+**Live Demo:** https://ai-chatbot-i0wd.onrender.com/chat-ui
+
+**GitHub Repository:** https://github.com/iyan-thatguy/AI-ChatBot
 
 ## Features
 
 - Create and manage multiple conversations
 - Send messages and receive AI-generated responses
 - Maintain conversation history using SQLite
-- Retrieve previous conversations
-- Switch between conversations
-- Clear and delete conversations
+- Retrieve and switch between previous conversations
+- Clear chat history or delete conversations
 - Context-aware responses using previous messages
 - Input validation and error handling
-- Automated API tests using Pytest
+- Automated API testing using Pytest
 - Mocked AI provider during testing
 
 ## Technology Stack
 
-- **Backend:** Python, FastAPI
-- **AI Integration:** Groq API (GPT-OSS 20B)
-- **Database:** SQLite
-- **Frontend:** HTML, CSS, JavaScript
-- **Validation:** Pydantic
-- **Testing:** Pytest, unittest.mock
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| AI Integration | Groq API (GPT-OSS 20B) |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
+| Data Validation | Pydantic |
+| Testing | Pytest, unittest.mock |
+| Version Control | Git, GitHub |
+| Deployment | Render |
+
+## Application Architecture
+
+The application follows a modular structure, separating API endpoints, chatbot logic, AI integration, and database operations.
+
+```text
+User
+  |
+  v
+Web Interface (HTML, CSS, JavaScript)
+  |
+  v
+FastAPI Application
+  |
+  v
+Chatbot Logic
+  |
+  +------> SQLite Database
+  |        (Conversation History)
+  |
+  v
+Groq API
+  |
+  v
+AI-Generated Response
+  |
+  v
+Web Interface
+```
 
 ## Project Structure
 
 ```text
 AI_Chatbot/
-├── app/
-│   ├── providers/
-│   │   └── ai_provider.py
-│   ├── main.py
-│   ├── chatbot.py
-│   ├── database.py
-│   ├── models.py
-│   └── api_client.py
-├── static/
-│   └── index.html
-├── tests/
-│   └── test_main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+|
+|-- app/
+|   |-- providers/
+|   |   |-- ai_provider.py
+|   |
+|   |-- main.py
+|   |-- chatbot.py
+|   |-- database.py
+|   |-- models.py
+|   |-- api_client.py
+|
+|-- static/
+|   |-- index.html
+|
+|-- tests/
+|   |-- test_main.py
+|
+|-- requirements.txt
+|-- .gitignore
+|-- README.md
 ```
 
 ## Setup and Installation
@@ -50,8 +91,8 @@ AI_Chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd AI_Chatbot
+git clone https://github.com/iyan-thatguy/AI-ChatBot.git
+cd AI-ChatBot
 ```
 
 ### 2. Install dependencies
@@ -68,7 +109,7 @@ Create a `.env` file in the project root directory:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Replace `your_groq_api_key` with your own API key.
+Replace the placeholder with your own Groq API key.
 
 **Important:** Never commit your `.env` file or expose your API key publicly.
 
@@ -78,15 +119,10 @@ Replace `your_groq_api_key` with your own API key.
 python -m uvicorn app.main:app --reload
 ```
 
-### 5. Open the chatbot
+### 5. Access the application
 
-Visit:
-
-http://127.0.0.1:8000/chat-ui
-
-API documentation:
-
-http://127.0.0.1:8000/docs
+- Chat Interface: http://127.0.0.1:8000/chat-ui
+- API Documentation: http://127.0.0.1:8000/docs
 
 ## Running Tests
 
@@ -96,11 +132,28 @@ Execute the automated test suite:
 python -m pytest -v -p no:anyio
 ```
 
-The AI provider is mocked in relevant tests to avoid making unnecessary external API calls.
+The AI provider is mocked in relevant tests to avoid unnecessary external API calls.
+
+## Deployment
+
+The application is deployed on **Render**.
+
+Live application: https://ai-chatbot-i0wd.onrender.com/chat-ui
+
+The Groq API key is configured as an environment variable in the deployment environment rather than being stored in the source code.
+
+**Note:** The free Render service uses an ephemeral filesystem. SQLite conversation data may not persist across restarts or redeployments.
 
 ## Future Improvements
 
-- Deploy the application publicly
-- Improve logging and monitoring
-- Add persistent cloud database storage
+- Integrate persistent cloud database storage
+- Improve application logging and monitoring
+- Add user authentication and authorization
 - Enhance chatbot response handling and user experience
+- Improve automated test coverage
+
+## Author
+
+**Md Iyan**
+
+[GitHub Profile](https://github.com/iyan-thatguy)
