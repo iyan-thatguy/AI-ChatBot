@@ -145,8 +145,39 @@
     padding: 6px 9px;
     font-size: 12px;
 }
+.message table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
 
+.message th,
+.message td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.message pre {
+    background: #e5e5e5;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.message code {
+    background: #e5e5e5;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.message ul,
+.message ol {
+    padding-left: 25px;
+}
     </style>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
 </head>
 
 <body>
@@ -262,17 +293,22 @@ async function clearChat() {
     }
 }
 
-    function displayMessage(role, content) {
-        const messages = document.getElementById("messages");
+function displayMessage(role, content) {
+    const messages = document.getElementById("messages");
 
-        const message = document.createElement("div");
-        message.className = "message " + role;
+    const message = document.createElement("div");
+    message.className = "message " + role;
+
+    if (role === "assistant") {
+        const formattedHTML = marked.parse(content);
+        message.innerHTML = DOMPurify.sanitize(formattedHTML);
+    } else {
         message.textContent = content;
-
-        messages.appendChild(message);
-        messages.scrollTop = messages.scrollHeight;
-        
     }
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+}
 
 async function loadConversations() {
     const response = await fetch("/conversations");
